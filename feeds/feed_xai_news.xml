@@ -8,19 +8,149 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Mon, 02 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 16 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Building an accounting team with Grok Bot</title>
+      <link>https://x.ai/news/grok-bot-accounting</link>
+      <description>Five Grok Bots at SpaceXSI each own an accounting job end to end, from provisioning a customer account to collecting payment. They only involve a person when the work needs judgment.</description>
+      <content:encoded><![CDATA[<p>Most accounting teams organize their work around a set of well-defined jobs, from managing customer accounts to billing and collecting payments.</p>
+<p>At SpaceXSI, we're starting to assign those jobs to <a href="https://x.ai/product/bot">Grok Bots</a>. Each Bot takes responsibility for an entire process, working independently and involving us when it encounters something that requires human judgment or approval. They're allowing us to handle more work without increasing headcount at the same rate.</p>
+<img alt="Grok Bots have real places on the SpaceXSI accounting org chart: Provisioning Bot reports to Paul, Billing Bot and Billing Support Bot report to the Billing Lead, and Cash Applications Bot and Collections Bot report to the Collections and Support Lead" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/grokbot_diagram_grokbotshaverealplaceson-2x-light-1adc1c4a.png"/>
+<p>We've built five Team Bots, each with a carefully scoped responsibility:</p>
+<ul>
+<li><strong>Provisioning Bot</strong> checks contracts and sets up or closes customer accounts.</li>
+<li><strong>Billing Bot</strong> verifies contract details and generates invoices.</li>
+<li><strong>Billing Support Bot</strong> answers billing questions and takes action on requests from our go-to-market team, such as updating customer records or retrieving invoices.</li>
+<li><strong>Cash Applications Bot</strong> applies incoming payments, investigates discrepancies, writes off bank fees, and flags short payments for collections.</li>
+<li><strong>Collections Bot</strong> handles customer billing inquiries and coordinates requests such as refunds.</li>
+</ul>
+<p>Setting them up has taught us a lot about what it takes to make Bots reliable enough to own important business processes. Here's how we've approached building our team and what each Bot does.</p>
+<h2 id="how-we-build-and-manage-our-accounting-bots">How we build and manage our accounting Bots</h2>
+<p>Our initial experiments with Grok Bot involved some trial and error as we figured out how best to organize the work. We eventually settled on assigning each Bot an existing well defined and scoped accounting process to own from beginning to end. Rather than asking a Bot to help with various tasks, we give it a specific job that a person on our team would otherwise perform.</p>
+<p>One common misconception about AI agents is that they should be able to do a job as soon as you give them access to the right systems. In practice, we've found that Bots need the same investment in documentation, onboarding, and ongoing coaching as new employees.</p>
+<p>That takes time upfront, but once trained, they can work around the clock and handle far more volume with greater accuracy than a person doing the same job. When we teach a Bot a new skill, it's like uploading a new capability that it can immediately put to work.</p>
+<h3 id="build-reliable-processes-before-assigning-them-to-bots">Build reliable processes before assigning them to Bots</h3>
+<p>A Bot will struggle to run a process that people haven't already figured out how to perform reliably. If the workflow is poorly defined or depends on undocumented knowledge, giving it to a Bot won't solve those problems.</p>
+<p>For that reason, we've invested in building applications that make our accounting processes more structured. We use Grok Build to create applications with interfaces that define how a process works and what actions are permitted. This gives the Bot a controlled environment to work in, rather than leaving it to figure out how to perform each task from scratch.</p>
+<p>For example, we built an internal provisioning application that provides a defined way to enable customer accounts, with controls on what actions can be taken. Our Provisioning Bot now operates that application. This gives us a reliable process with a logged audit trail of actions taken that both people and Bots can use.</p>
+<h3 id="document-each-job-as-if-youre-onboarding-an-employee">Document each job as if you're onboarding an employee</h3>
+<p>We maintain a Notion document that serves as each Bot's operating manual. It contains the knowledge and instructions the Bot needs to do its job, from how to verify contract details before issuing an invoice to which billing adjustments require human approval.</p>
+<p>Each night, the Bots consult these documents to refresh their knowledge and flag any discrepancies with their existing instructions. They cannot edit the documents themselves. Only the people responsible for each process have that permission.</p>
+<p>When we change a policy or discover a better way to handle a transaction, we update the documentation and teach the Bot the new procedure. The people who know the job best remain responsible for defining how it gets done.</p>
+<img alt="The Billing Support Bot knowledge base, a read-only operating manual the Bot checks every night" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/3-kb-structure-99883bce.png"/>
+<h3 id="give-bots-clear-permissions-and-approval-requirements">Give Bots clear permissions and approval requirements</h3>
+<p>Accounting processes require careful controls because they affect financial reporting and may be subject to audit requirements or control frameworks. Our Bots can read the information they need, but their ability to change records is more restricted.</p>
+<p>Grok Bot can also connect securely to internal systems through integrations such as Tailscale. This allows Bots to access private tools and data without exposing those systems to the public internet. Companies can control which resources a Bot can access, with access policies tied to the identity of the person who authorized the connection.</p>
+<p>We allow them to execute lower-risk tasks independently and require approval for sensitive actions such as issuing credits or refunds. We also control who can authorize those actions. For example, anyone with appropriate access can ask Billing Support Bot to explain an invoice, but only designated people can authorize changes to billing records.</p>
+<h3 id="train-bots-before-letting-them-work-independently">Train Bots before letting them work independently</h3>
+<p>We train new Bots the same way we train new employees. We start by teaching them how the job works, then have them observe us performing the work before gradually giving them responsibility for completing tasks on their own. This gives us time to identify gaps in their knowledge and correct mistakes before they start working independently. Our typical onboarding process now takes about three weeks:</p>
+<ul>
+<li><strong>Week one:</strong> Build the Bot's knowledge base and have it observe how we perform the job.</li>
+<li><strong>Week two:</strong> Let the Bot propose actions and explain what it intends to do, with a person approving its work.</li>
+<li><strong>Week three:</strong> Allow the Bot to execute routine work independently and escalate exceptions.</li>
+</ul>
+<p>Our first Bots took longer to develop. Billing Support Bot, for example, took four to five weeks to roll out. As we've learned how to structure the work, we've been able to build subsequent Bots much faster. We continue to coach them after launch, correcting mistakes and updating their instructions, while they handle work that would otherwise require several full-time employees.</p>
+<img alt="Five bots along one deal lifecycle: Provisioning Bot sets up accounts, Billing Bot sends invoices, Billing Support Bot answers sales questions, Collections Bot works the accounts-receivable inbox, and Cash Applications Bot matches payments" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/grokbot_diagram_fivebotsonedeallifecycle-light-7b5a7b12.png"/>
+<h2 id="provisioning-bot-sets-up-and-closes-customer-accounts">Provisioning Bot sets up and closes customer accounts</h2>
+<p>Provisioning Bot makes sure customers receive the correct access to our products when they sign a contract, and that access is removed when their contract ends. It uses an internal application we built with Cursor to manage this process, which previously required someone on our team to handle manually.</p>
+<p>When a deal closes, Provisioning Bot compares the executed contract against the corresponding CRM records. It checks that the order details match, then uses our provisioning application to enable the customer's account. Afterward, it verifies the entitlements against the contract and notifies the sales rep in Slack that provisioning is complete.</p>
+<p>When a customer churns or a contract ends, the Bot also removes the corresponding entitlements. This helps us avoid provisioning errors that could leave customers without the access they've purchased or allow access to continue after a contract ends.</p>
+<img alt="Provisioning Bot in Slack checking a closed-won contract against Salesforce, enabling entitlements, and telling the sales rep the account is ready" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/provisioning-14cbaa92.png"/>
+<h2 id="billing-bot-generates-invoices-and-checks-for-errors">Billing Bot generates invoices and checks for errors</h2>
+<p>Billing Bot takes over once a customer account has been provisioned. It checks that the information in our billing system matches the terms of the executed contract before generating, and sending an invoice.</p>
+<p>To do this, the Bot compares the contract against the customer records that flow from the CRM into our Billing System. If it finds a discrepancy, it corrects the information in the Billing System so invoicing can proceed and alerts the appropriate team to fix the underlying CRM record(s). It then sends the invoice and notifies the sales rep.</p>
+<p>This has reduced the time required to issue an invoice from roughly 24 hours to minutes.</p>
+<p>Billing Bot also checks for missing tax information. For example, if a customer hasn't provided a VAT or GST identification number, the Bot notifies the sales rep of the tax that will be assessed and gives them 24 hours to provide the missing information. Previously, we might have sent the invoice and resolved the issue only after the customer raised a question. Now we can address it before the invoice goes out.</p>
+<p>The Bot can also handle credits and rebilling, subject to additional permissions and approvals.</p>
+<img alt="Billing Bot in Slack holding an invoice until a missing VAT ID arrives, then sending it and notifying the sales rep" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/billing-0bce498b.png"/>
+<h2 id="billing-support-bot-answers-questions-from-our-go-to-market-team">Billing Support Bot answers questions from our go-to-market team</h2>
+<p>Billing Support Bot handles requests from our go-to-market team about customer billing. It connects to our core accounting systems, allowing sales reps to get answers and make routine updates without involving someone on our accounting team.</p>
+<p>For example, a customer might notice that the usage shown on an invoice doesn't match their dashboard. Billing Support Bot can investigate the underlying records to explain why the two amounts differ.</p>
+<p>The Bot can also take action directly. If a rep needs to update a customer's billing email or add additional recipients, they can ask the Bot in Slack. It verifies that the new addresses match the customer's domain, then updates the billing records automatically.</p>
+<p>Previously, our team handled these requests one at a time, even when the underlying work was straightforward. Now the Bot can resolve many of them from start to finish. We estimate that Billing Support Bot has freed up approximately eight hours a day across our accounting team's work.</p>
+<img alt="Billing Support Bot in Slack explaining why an invoice total is higher than the usage dashboard, tracing the gap to a seat true-up" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/billing-support-22a4aae2.png"/>
+<h2 id="cash-applications-bot-reconciles-customer-payments">Cash Applications Bot reconciles customer payments</h2>
+<p>Cash Applications Bot reconciles incoming customer payments against outstanding invoices. Beyond matching payments automatically, it investigates discrepancies and handles routine adjustments that would otherwise require an accountant to intervene.</p>
+<p>The Bot checks our payment feed twice daily and automatically applies payments that match outstanding invoices exactly. When a payment doesn't match, it searches our customer support system for remittance advice that can help identify which invoices the payment covers.</p>
+<p>The Bot also automatically writes off bank fees that cause discrepancies between payment and invoice amounts. If a customer has paid less than they owe, it flags the short payment to our collections team for follow-up.</p>
+<p>This process ordinarily takes an accountant three to four hours. The Bot completes it in roughly 30 minutes.</p>
+<img alt="Cash Applications Bot in Slack matching a deposit to invoices from remittance advice and flagging a short payment to collections" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/cash-app-3552627c.png"/>
+<h2 id="collections-bot-handles-customer-facing-billing-inquiries">Collections Bot handles customer-facing billing inquiries</h2>
+<p>Collections Bot is our first accounting Bot to communicate directly with customers. It monitors our accounts receivable inbox, answers billing questions, and coordinates requests that require action from other Bots.</p>
+<p>For example, if a customer requests a refund, Collections Bot works with Billing Bot and Cash Applications Bot to investigate the request and prepare the necessary actions. The Bots must obtain approval from an authorized person before processing the refund.</p>
+<p>We spent approximately three months training Collections Bot because customer-facing communication introduces additional security requirements. In particular, the Bot must verify that someone requesting account information is authorized to receive it.</p>
+<p>It does this by checking the sender's email address against approved contact information in the CRM and our billing system. A similar-looking email domain isn't sufficient. If the information doesn't match, the Bot escalates the inquiry to a person rather than release sensitive information.</p>
+<img alt="Collections Bot in Slack verifying a customer's email before coordinating a duplicate-invoice refund with Billing Bot and Cash Applications Bot" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/collections-550c874c.png"/>
+<h2 id="building-toward-an-si-accounting-team">Building toward an SI accounting team</h2>
+<p>Without Grok Bot, we estimate that the work we're assigning to these five Bots would require more than doubling the headcount on our team. Instead, we're building a team in which Bots handle routine processes and our accountants focus on managing the work, improving the systems, and resolving exceptions.</p>
+<p>The biggest lesson from our experience is that building an effective AI team requires the same attention we'd give to building a human one. We need to define jobs clearly, document how they're performed, and invest in training. Once we've done that, we can give Bots responsibility for work that previously depended on people being available to do it.</p>]]></content:encoded>
+      <guid isPermaLink="true">https://x.ai/news/grok-bot-accounting</guid>
+      <category>News</category>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
+      <media:content url="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/grokbot_diagram_grokbotshaverealplaceson-2x-light-1adc1c4a.png" type="image/png" medium="image"/>
+    </item>
     <item>
       <title>Introducing Grok Bot 1.0</title>
       <link>https://x.ai/news/grok-bot-1-0</link>
       <description>Bots now work with your whole team, take on work without being asked, and get more done, faster.</description>
+      <content:encoded><![CDATA[<p>Today we’re launching Grok Bot 1.0, a major update to our AI teammates. Since introducing Grok Bot in beta, we’ve made three major improvements:</p>
+<ul>
+<li><strong>Multiplayer teammates.</strong> You can share Bots and bring them into Slack, Microsoft Teams, and video calls. Bots learn from everyone they work with and keep improving their understanding of the team’s knowledge and preferences.</li>
+<li><strong>Proactive teammates.</strong> Bots can recognize work that needs to be done and offer to take it on. They can follow up on unfinished tasks, anticipate what a team needs next, and bring people in when a decision requires their judgment.</li>
+<li><strong>More capable teammates.</strong> Bots are faster and more reliable at using the browser and completing complex work, including writing documents and building presentations. We’ve also made them more efficient, reducing the resources required to complete tasks.</li>
+</ul>
+<p>Grok Bot began as a way to hand off work to an AI teammate. With 1.0, those teammates understand the work your team is doing and the people doing it, so they can contribute like any other colleague.</p>
+<h2 id="bots-work-together-alongside-your-team">Bots work together alongside your team</h2>
+<p>With Team Bots, everyone on a team can work with the same AI teammate. Since we launched Team Bots, we’ve made a number of improvements to make them easier to share and manage. As a Bot works with different people, it learns more about the team’s work and how each person contributes, becoming more useful to everyone over time. Sharing is more flexible too. Share a Team Bot with specific people or groups, and work with it in Slack or Microsoft Teams.</p>
+<img alt="A Slack thread in #headphone-launch: Research Bot asks marketing to work feedback into the ad concepts and copies in Copy Bot, Copy Bot takes the first pass, and Kenny thanks it" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/custom/grok-marketing-site/images-news-grok-bot-1-0-slack-2e185c51.webp"/>
+<p>In conversations, Bots can follow discussions involving multiple people, understand who’s involved, and contribute relevant information or offer to pick up work. During a product launch, for example, a Bot might notice that new customer research points to a different message than the team is considering. It can bring that into the discussion, then coordinate with another Bot to update campaign materials once the team agrees on a direction.</p>
+<p>Bots can also join video calls and participate through the chat, bringing information from earlier conversations into the discussion. They keep track of decisions and learn more about the team’s work, allowing them to become more useful over time.</p>
+<img alt="A video call with Alex, Maya and the Stillwell boardroom, with Research Bot in a tile of its own" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/custom/grok-marketing-site/images-news-grok-bot-1-0-meeting-9c8d0a6a.webp"/>
+<h2 id="bots-take-initiative">Bots take initiative</h2>
+<p>Grok Bot can spot work before anyone asks. It can monitor ongoing projects, recognize when something needs attention, and suggest next steps based on what it knows about the team’s goals, processes, and priorities.</p>
+<p>For example, a Bot helping with a product launch might notice an upcoming deadline and prepare the materials the team needs. It can also follow up on unfinished work, coordinate with other Bots, and bring people in when a decision requires their judgment.</p>
+<img alt="Two messages from Launch Bot: the new headphone campaign goes live in two weeks, and it created #headphone-launch to keep the team on track" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/custom/grok-marketing-site/images-news-grok-bot-1-0-launch-bot-6b702f63.webp"/>
+<h2 id="bots-learn-and-improve-as-they-work">Bots learn and improve as they work</h2>
+<p>As people work with a Team Bot, it builds an understanding of how the team operates. It learns individual preferences, remembers decisions, and draws on the expertise of different team members. When someone teaches a Bot a better way to complete a task, that improvement can benefit everyone who uses it. Bots can also suggest changes to how they work based on what they learn from the team.</p>
+<img alt="A Bot called Campaign says it picked up two changes for future campaigns from edits to the headphones campaign brief: lead with the value for the listener, then a proof point instead of a list of specs" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/custom/grok-marketing-site/images-news-grok-bot-1-0-memory-e4a4391b.webp"/>
+<p>We’ve also added safeguards for working in shared spaces. Bots respect each person’s permissions, ask before taking sensitive actions, and check whether information is appropriate to share in a public channel. This allows teams to give Bots more responsibility while maintaining control over what they can access and do.</p>
+<img alt="On a call, someone asks a Bot to share the deck with the ad agency, and the Bot points out that slide 6 has sensitive financials and offers to send it without that slide" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/custom/grok-marketing-site/images-news-grok-bot-1-0-approval-57e7c339.webp"/>
+<h2 id="bots-are-smarter-faster-and-more-capable">Bots are smarter, faster, and more capable</h2>
+<p>Beyond the changes to how Bots work with teams, we’ve continued improving the overall Bot experience. Some of the biggest changes since beta include:</p>
+<ul>
+<li><strong><a href="https://x.ai/product/bot/changelog#v0.71.2">Better browser use</a>.</strong> Bots navigate websites more reliably, handle sign-ins more smoothly, and complete tasks with fewer interruptions.</li>
+<li><strong><a href="https://x.ai/product/bot/changelog#v0.75.2">Stronger writing and presentations</a>.</strong> Bots produce better documents and slide decks, and can now create interactive Pages that you can edit together or ask them to keep updated.</li>
+<li><strong><a href="https://x.ai/product/bot/changelog#v0.75.2">More ways to work across apps</a>.</strong> Bots have improved connections to tools like Gmail, Google Calendar, and GitHub, allowing them to complete more work directly.</li>
+<li><strong><a href="https://x.ai/product/bot/changelog#v0.75.5">Smarter approvals</a>.</strong> Bots better understand when you’ve already authorized an action and when they need to ask, reducing unnecessary interruptions while protecting sensitive information.</li>
+<li><strong>New Bot settings and analytics.</strong> Manage what a Team Bot knows and see how your team uses it.</li>
+</ul>
+<h2 id="get-started-with-grok-bot-10">Get started with Grok Bot 1.0</h2>
+<p>Grok Bot 1.0 is available starting today. You can create a Bot for yourself, share it with your team, or bring it into Slack, Microsoft Teams, and your video calls.</p>
+<p>Team Bots are available on Team and Enterprise plans. Meetings are available on Team, Enterprise, and Ultra plans. Enterprise admins can turn on Meetings in settings.</p>
+<p>We’re excited to see what you build with your new teammates.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-bot-1-0</guid>
       <category>News</category>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
+      <media:content url="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/custom/grok-marketing-site/images-news-grok-bot-1-0-slack-2e185c51.webp" type="image/webp" medium="image"/>
     </item>
     <item>
       <title>Introducing Grok Voice 3.0</title>
       <link>https://x.ai/news/grok-voice-3</link>
       <description>The world’s most intelligent voice model.</description>
+      <content:encoded><![CDATA[<p>Today, we’re announcing Grok Voice 3.0, the world’s most intelligent speech-to-speech model. It sets a new record for resolving customer support calls, has class-leading latency at under one second, and costs less than other frontier models. Grok Voice powers millions of conversations a day across Tesla and SpaceX, and is available today in the API at the same price as its predecessor.</p>
+<h2 id="the-most-accurate-voice-model">The most accurate voice model</h2>
+<p>In Artificial Analysis’s independent testing, Grok Voice 3.0 ranks #1 on the Speech-to-Speech Index, with a score of 86.9. The Index combines speech reasoning, τ-Voice, and preference and task success from blind head-to-head calls. Grok Voice 3.0 also scores 97% on Full Duplex Bench, a measure of how naturally it handles pauses, turn-taking, and interruptions.</p>
+<figure><figcaption>Speech-to-speech benchmarksIndependently measured by Artificial Analysis.</figcaption><table><thead><tr><th></th><th>Grok Voice 3.0</th><th>Grok Voice 2.0</th><th>GPT-Live-1Astra, Medium</th><th>Gemini 3.8 LiveExt. Thinking, High</th></tr></thead><tbody><tr><th>OverallAA Speech-to-Speech Index</th><td>86.9</td><td>81.3</td><td>83.2</td><td>82.6</td></tr><tr><th>Speech reasoningBig Bench Audio</th><td>98.5%</td><td>97.2%</td><td>90.1%</td><td>97.7%</td></tr><tr><th>Human preferenceSpeech Agent Arena Elo</th><td>1070</td><td>1011</td><td>1048</td><td>990</td></tr><tr><th>Task completionTask success rate</th><td>94.8%</td><td>94.6%</td><td>87.4%</td><td>89.1%</td></tr><tr><th>Conversational dynamicsFull Duplex Bench</th><td>97.0%</td><td>95.1%</td><td>94.9%</td><td>91.9%</td></tr></tbody></table></figure>
+<p>τ-Voice measures how well agents handle support calls with diverse accents, background noise, and interruptions. Grok Voice 3.0 scores 71.6%, comparable with GPT-Live-1 (Astra), but at 40% lower latency, setting a new frontier in agent intelligence versus responsiveness.</p>
+<figure><figcaption>τ-Voice: agent intelligence vs. responsivenessUp and to the right is better. Unnamed dots are the other models Artificial Analysis lists.</figcaption></figure>
+<p>It's also cheaper to run than comparable models. Artificial Analysis measures what each model costs to complete a task in its Big Bench Audio run, and Grok Voice 3.0 comes in under both GPT-Live-1 (Astra, Medium) and GPT-Realtime-2.1.</p>
+<figure><figcaption>Cost per taskAverage cost to complete a task. Lower is better.USD</figcaption><ol><li>Grok Voice 3.0$0.025</li><li>Grok Voice 2.0$0.025</li><li>GPT-Live-1Astra, Medium$0.030</li><li>GPT-Realtime-2.1High$0.055</li></ol></figure>
+<p>On <a href="https://servicenow.github.io/eva">EVA-Bench</a>, ServiceNow’s benchmark for enterprise voice agents, Grok Voice 3.0 achieves the highest accuracy score at 74% and is the best-performing model when jointly scored across accuracy and customer experience.</p>
+<h2 id="used-by-millions-of-customers-at-tesla-and-spacex">Used by millions of customers at Tesla and SpaceX</h2>
+<p>Grok Voice 3.0 handles millions of conversations a day in Tesla vehicles. Drivers can use Connectors for simple requests like checking their calendar or answering an email, and Grok Bot for bigger tasks like ordering a coffee or booking dinner — all completely hands-free (<a href="https://x.com/Tesla/status/2102430656349544590">see it on X</a>). Grok Voice 3.0 also powers Grok Bot’s voice mode.</p>
+<p>Starlink call centers use Grok Voice to answer 20,000 customer calls every day across multiple languages. Roughly 70% are resolved with no human in the loop, and one in four sales calls ends in a purchase before the caller hangs up. A single agent built on Grok Voice 3.0 verifies customers, troubleshoots hardware, issues credits, and ships replacement equipment.</p>
+<h2 id="pricing-and-availability">Pricing and availability</h2>
+<p>Grok Voice 3.0 is available today in the Voice Agent API at <a href="https://docs.x.ai/developers/pricing?campaign=voice-3-blog#voice-api-pricing">$0.08 / min ($4.80 / hr)</a>, the same price as Grok Voice 2.0. Agents using <code>grok-voice-latest</code> have already been switched over automatically, with no changes needed.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-voice-3</guid>
       <category>News</category>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
@@ -29,17 +159,99 @@
       <title>Giving every team a data scientist with Grok Bot</title>
       <link>https://x.ai/news/data-bot</link>
       <description>Data Bot is a Team Bot in Grok Bot that the data science team teaches, so every team can query the warehouse, run analyses, and get answers the way a data scientist would.</description>
+      <content:encoded><![CDATA[<p>At SpaceXSI, our data science team works across the company, helping teams answer difficult questions and finding new ways to incorporate data into our products. Over time, we've developed an intuition for our data, including how to interpret it and where its limitations lie.</p>
+<p>But our small team cannot answer every question that arises in a fast-growing company. People come to us throughout the day with questions that may be straightforward but still require our expertise to answer accurately. This can easily make us a bottleneck.</p>
+<p>A few months back, we started exploring how AI agents could change that relationship. We wanted to give everyone a data scientist, available around the clock, that could draw on our collective knowledge, while shifting more of our own work toward building and improving that AI teammate.</p>
+<p>We built Data Bot, a Team Bot in Grok Bot that we've taught how our data science team works. It can query our warehouse, conduct analyses, and return results in the form each person prefers. Unlike personal bots, which depend on what their owners know to teach them, Data Bot draws on a shared set of skills that our data team maintains and improves for everyone.</p>
+<p>Teams can also add Data Bot to their Slack channels, where it answers questions and contributes proactively to ongoing work. As we improve its skills, everyone benefits from the same growing body of expertise.</p>
+<h2 id="teaching-data-bot-how-the-data-team-works">Teaching Data Bot how the data team works</h2>
+<p>Data Bot needs enough context to approach a question the way our team would. We give it that context through skills, which cover these main areas:</p>
+<ul>
+<li><strong>Metrics and analysis.</strong> We define our core metrics across the business, such as active users and revenue, and identify the source tables and query logic behind them. The skills also guide Data Bot through investigating changes in those metrics, from breaking down a spike or drop by segment or region to checking for holidays or logging changes before attributing it to a product change.</li>
+<li><strong>Experiments.</strong> These cover how we set up A/B tests, run power analyses, check on exposure balance and sample bias, plan rollouts, deep dive into unintuitive results, and write up readouts once experiments have reached power.</li>
+<li><strong>Charts and dashboards.</strong> We equip Data Bot with data visualization best practices, such as using line charts for trends over time and horizontal bars to compare categories, along with our team's chart themes and style guides. Other skills guide Data Bot through creating dashboards, so it can turn a chart in chat into a Databricks or Hex dashboard the whole team can use.</li>
+<li><strong>Data engineering.</strong> These cover our best practices for writing and reviewing dbt models, our conventions for automated pipeline alerts, and how to add analytics event logging so we can measure how people use new features from the moment they launch.</li>
+</ul>
+<h2 id="data-bot-learns-from-experience">Data Bot learns from experience</h2>
+<p>We also give Data Bot shared memory so it can retain knowledge that emerges through day-to-day use. For example, it might learn which teammate owns a particular pipeline or that a previous drop in an important metric turned out to be a regional holiday. The next time it investigates a similar change, it can draw on that experience and check the holiday calendar before attributing the drop to a product change.</p>
+<p>As the Team Bot's managers, we can review these proposed additions to its memory and approve or reject them before Data Bot shares that knowledge with everyone who uses it.</p>
+<img alt="A manager reviewing a memory Data Bot proposed, with the choice to approve or reject it before it is shared" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/editor-bot_v2-ca9e6ea6.png"/>
+<h2 id="helping-pms-better-understand-their-products">Helping PMs better understand their products</h2>
+<p>Product managers have a constant stream of questions about how people use their products, many of which fall outside what their existing dashboards can tell them. Answering those questions has traditionally meant digging into the data themselves or asking someone on the data team for help.</p>
+<p>Data Bot gives PMs a way to explore those questions as they arise.</p>
+<p>Kevin Niparko, a PM at SpaceXSI, can message it in Grok Bot much as he would a teammate, get an answer in minutes, and follow up without starting a new analysis. He describes the experience as having a data scientist in his pocket.</p>
+<img alt="Kevin Niparko asking Data Bot in Grok Bot how people use a product, with the answer shown as a headline and a chart" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/message-1_v4-2757a6b6.png"/>
+<p>The ease of asking means PMs can investigate many more questions throughout the day. Previously, even opening a dashboard or starting an analysis in Cursor introduced enough friction to discourage some questions. Now Kevin can explore things he might otherwise have let go, without having to ask a data scientist for help.</p>
+<p>Data Bot also adapts to how people prefer to consume information. Kevin likes a concise headline accompanied by a chart, so Data Bot presents its findings in that format, letting him move quickly from a question to an answer he can use.</p>
+<h2 id="helping-marketers-understand-what-their-campaigns-accomplish">Helping marketers understand what their campaigns accomplish</h2>
+<p>Marketing teams need to understand what customers do after receiving a campaign. Email platforms track opens and clicks, but those metrics don't always show whether the campaign achieved its goal.</p>
+<p>Jon Brenner, who works on lifecycle marketing at SpaceXSI, uses Data Bot as an on-call analyst. He can give it a Braze campaign ID and ask what recipients did afterward. Data Bot queries the warehouse to see whether people who clicked went on to use the feature.</p>
+<img alt="Jon Brenner asking Data Bot in Slack what recipients of a Braze campaign did after they clicked" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/slack-2_v3-26d03ac8.png"/>
+<p>For our recent <a href="https://x.ai/news/x-subscription">launch</a> of The X Subscription, Jon wanted to know how many email recipients actually switched plans. Braze's built-in conversion metric couldn't answer that question, so Data Bot queried the warehouse to track how many recipients received the email and how many went on to switch plans.</p>
+<p>Katy Abbaszadeh, our director of revenue growth, uses Data Bot to measure the impact of events on sales. She tracks how events contribute to pipeline generation and help accelerate existing deals. She also uses Data Bot to monitor weekly progress against targets, investigate what might be slowing progress, and turn the results into charts for presentations.</p>
+<p>With Data Bot, our marketing team can now answer more of their own questions without waiting for the data team, while still drawing on the team's expertise.</p>
+<img alt="Katy Abbaszadeh using Data Bot in Slack to measure how an event affected pipeline and to chart weekly progress" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/slack-1_v3-0e82404f.png"/>
+<h2 id="letting-data-bot-handle-entire-analytics-workflows">Letting Data Bot handle entire analytics workflows</h2>
+<p>Data Bot can take on work that goes well beyond answering individual questions. The data team has given it the tools to conduct more substantial analyses, including projects that would ordinarily require several rounds of collaboration with a data scientist.</p>
+<p>A PM investigating a change in product adoption, for example, can ask Data Bot to work out what happened. Data Bot can plan the analysis, query the warehouse, and explore possible explanations. It can then produce a written report with charts or build a dashboard in Hex that the team can continue using.</p>
+<img alt="Data Bot working through a product-adoption analysis in Grok Bot and returning a written report with charts" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/message-2_v5-0f61ccb4.png"/>
+<h2 id="data-bot-joins-team-channels-and-contributes-proactively">Data Bot joins team channels and contributes proactively</h2>
+<p>Teams can add Data Bot to their Slack channels and give it responsibility for ongoing reporting. For example, a team can ask it to track an important metric and post weekly updates, following the reporting conventions our data science team has established.</p>
+<p>Data Bot can run that workflow on a schedule and contribute updates directly to the group conversation. Colleagues can then ask follow-up questions or have it investigate an unexpected change, much as they would with another teammate.</p>
+<h2 id="data-science-expertise-for-all">Data science expertise for all</h2>
+<p>Data Bot adoption is growing quickly within SpaceXSI. Last week alone, we estimate it handled about 70 hours of work that would otherwise have landed on the data science team.</p>
+<p>We still handle complex analyses that require more judgment, and we're learning where Data Bot needs additional guidance. Our goal is to give colleagues across the company an AI teammate who can draw on our expertise whenever they need it, while leaving the Data Science team more time to focus on the questions that need our direct attention.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/data-bot</guid>
       <category>News</category>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
+      <media:content url="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/editor-bot_v2-ca9e6ea6.png" type="image/png" medium="image"/>
     </item>
     <item>
       <title>Your next sales teammate should be a Grok Bot</title>
       <link>https://x.ai/news/grok-bot-sales</link>
       <description>The SpaceXSI Sales team built Team Bots for prospecting, quoting, and deal review so every rep works from the same up-to-date expertise.</description>
+      <content:encoded><![CDATA[<p>When the SpaceXSI Sales team first adopted <a href="https://x.ai/product/bot">Grok Bot</a>, individual reps built their own Bots to research accounts, prepare for meetings, and manage their pipelines. This presented an opportunity to bring together the best of what everyone was building and make it available to the whole team.</p>
+<p>We began creating Team Bots, each specializing in a role that already exists in our Sales organization. The people who know each job best help build and maintain the Bot, so everyone benefits from their expertise and works from the same up-to-date business knowledge. And as we improve a Bot, everyone who uses it benefits, without having to update their own setup.</p>
+<p>We've started with three Team Bots, each responsible for a different part of the deal cycle.</p>
+<ul>
+<li><strong>Account Intel Bot</strong> helps reps identify prospects, prepare for customer conversations, and keep Salesforce up to date.</li>
+<li><strong>Quote Bot</strong> generates pricing proposals and prepares order forms using CPQ tools.</li>
+<li><strong>Deal Bot</strong> helps our Deal Desk team review non-standard terms and approve deals.</li>
+</ul>
+<p>Each brings its own expertise to the process, allowing us to delegate larger parts of the deal cycle while keeping people focused on customers and the decisions that need their judgment.</p>
+<img alt="How the SpaceXSI Sales team uses Team Bots to automate the deal cycle: Account Intel Bot handles account research and follow-up, Quote Bot prepares pricing and order forms, and Deal Bot reviews special terms and approvals" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/sales-bot-diagram-light-6-b66d2e51.png"/>
+<img alt="How the SpaceXSI Sales team uses Team Bots to automate the deal cycle: Account Intel Bot handles account research and follow-up, Quote Bot prepares pricing and order forms, and Deal Bot reviews special terms and approvals" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/sales-bot-diagram-dark-6-5f6bb3a4.png"/>
+<h2 id="how-we-think-about-team-bots">How we think about Team Bots</h2>
+<p>Team Bots are a new way to organize work around superintelligence. They take on defined roles that serve entire teams, which requires careful decisions about what they know, what they can do, and when people need to step in.</p>
+<p>Each Team Bot needs to understand the systems it operates and the business rules it follows. We give them this knowledge through shared skills and connections to our internal sources of truth, keeping everyone on the same up-to-date rules. When a process changes or we find a better way to perform a task, we can update the Team Bot once for everyone.</p>
+<p>Team Bots also need limits on what they can do. They act with each user's permissions, with additional restrictions on sensitive actions. We've built rate limits to prevent unintended changes at scale and reserved certain actions for specialist Team Bots. A sales rep, for example, cannot use Quote Bot to approve their own discount.</p>
+<p>We also set boundaries on when Team Bots can act independently. For now, we require human review whenever we can't clearly define the criteria for a decision, or when a Team Bot prepares customer-facing communications. As we measure the quality of their work and gain confidence in their decisions, we expect to give our Team Bots more responsibility.</p>
+<h2 id="account-intel-bot-handles-sales-prep-and-follow-up">Account Intel Bot handles sales prep and follow-up</h2>
+<p>Our Account Intel Bot helps sales reps identify promising accounts, prepare for meetings, and manage their pipelines. Every rep has a private conversation with the same Team Bot, which draws on shared company knowledge and works with each rep's permissions.</p>
+<p>Our GTM engineering team started by having Grok Bot analyze Salesforce activity logs to identify the most valuable work to automate. That showed us that reps were spending a lot of time updating opportunities after customer calls. We gave Account Intel the tools to make those updates and taught it the business rules for when and how to do so.</p>
+<p>Proactivity is another principle we think is important for Team Bots. Account Intel can prepare a briefing based on account history before a customer meeting. Afterward, it can read the Gong transcript, identify and make the necessary Salesforce updates, and draft a follow-up email for the rep to review.</p>
+<p>Reps can schedule these workflows to run automatically, so much of the preparation and follow-up happens without a separate request.</p>
+<img alt="Account Intel Bot summarizing next steps from a customer conversation and updating the Salesforce opportunity and account plan" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/account-intel-01f2079e.png"/>
+<h2 id="quote-bot-generates-quotes-and-order-forms">Quote Bot generates quotes and order forms</h2>
+<p>Once a rep is ready to discuss pricing with a customer, a Team Bot we call Quote Bot takes over.</p>
+<p>A rep can ask Quote Bot to prepare several proposals with different products and discounts. Quote Bot inputs the quotes in Salesforce and presents them side by side in the Grok Bot app, so the rep can compare options before choosing one without having to go into the CPQ tool.</p>
+<p>Quote Bot also manages the steps required to turn a quote into an order form. It submits quotes for approval, tracks their status, and routes exceptions to Deal Bot (more on this below). Once a quote is approved, Quote Bot can generate the order form in Ironclad, download the executable contract, and draft an email for the rep to send to the customer. The rep can complete much of this process in one conversation, rather than moving between systems and waiting for updates from other teams.</p>
+<p>We built Quote Bot to handle this work without giving up control over important decisions. Before changing anything in Salesforce, it shows the rep a preview and asks for confirmation. It also operates with the rep's own permissions, so approvals and exceptions that require Deal Desk authority stay with Deal Desk.</p>
+<img alt="Quote Bot presenting three side-by-side Salesforce quote options for the same account" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/grokbot_messagebuilder_wallpaper_2816x1832-e13f59e2.png"/>
+<h2 id="deal-bot-reviews-non-standard-terms-and-approvals">Deal Bot reviews non-standard terms and approvals</h2>
+<p>When a quote requires special pricing or non-standard contract terms, Quote Bot hands the work to Deal Bot. This Team Bot supports our Deal Desk team, which reviews exceptions and decides what deal economics and risks the business is willing to accept.</p>
+<p>Deal Bot checks requests against our approved policies and contract language, then prepares the changes needed to move the deal forward. It can also monitor and triage Slack requests submitted by reps, route requests to the right cross-functional owner or approver, and check whether Legal has already drafted similar terms.</p>
+<img alt="Deal Bot and Quote Bot coordinating an order-form revision in Slack after marketing language is removed" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/slack-deal-2-1-f55e022f.png"/>
+<p>Deal Bot has permissions that sales reps don't, allowing it to make changes to quotes that require Deal Desk authority. For decisions that require human judgment, it prepares a recommendation and asks a Deal Desk specialist to approve it before proceeding. Deal Bot handles much of the routine processing, leaving the Deal Desk team to make the decisions that require commercial expertise and human judgment.</p>
+<img alt="Deal Bot asking a Deal Desk specialist to approve adding already-cleared legal language to a quote's special terms" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/slack-dealbot-2-1-6035cfbe.png"/>
+<p>Every Salesforce approval processed by Deal Bot is stamped in the system with the decision, the rationale, and the DRI whom Deal Bot was supporting, to ensure accountability, traceability, and compliance within company policies.</p>
+<h2 id="building-toward-a-team-of-ai-coworkers">Building toward a team of AI coworkers</h2>
+<p>The three Bots we've described are part of a growing team. We've also built Team Bots like Competitive Intel Bot, which keeps our competitive intelligence current and helps reps prepare for competitive conversations, and Sales Training Bot, which supports employee onboarding and skill development. Across Sales, people are also building and using many more individual Bots for their own work.</p>
+<p>We're still early in building out this system. Over time, we expect Team Bots to take on more responsibilities and coordinate more of their work with one another. Our goal is a sales organization where people can focus on customers while specialized Team Bots, built and maintained by the people who know each job best, take ownership of much of the work that supports them.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-bot-sales</guid>
       <category>News</category>
       <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <media:content url="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/sales-bot-diagram-light-6-b66d2e51.png" type="image/png" medium="image"/>
     </item>
     <item>
       <title>Introducing the SpaceX Super Intelligence Partner Network</title>
@@ -51,10 +263,19 @@
       <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
-      <title>Using Grok Bot to detect and respond to incidents</title>
-      <link>https://x.ai/news/incident-sweep</link>
-      <description>IncidentWatch spots ticket spikes before internal alerts fire. IncidentSweep clears the related backlog in an approved batch.</description>
-      <guid isPermaLink="true">https://x.ai/news/incident-sweep</guid>
+      <title>Introducing The X Subscription</title>
+      <link>https://x.ai/news/x-subscription</link>
+      <description>Grok, Grok Bot, Cursor, and X Premium, all on one plan.</description>
+      <content:encoded><![CDATA[<a href="https://x.ai/pricing">Compare plans</a>]]></content:encoded>
+      <guid isPermaLink="true">https://x.ai/news/x-subscription</guid>
+      <category>News</category>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Introducing Grok 4.7</title>
+      <link>https://x.ai/news/grok-4-7</link>
+      <description>SpaceXSI's most powerful model for coding and knowledge work. Twice as fast, at half the price of comparable models.</description>
+      <guid isPermaLink="true">https://x.ai/news/grok-4-7</guid>
       <category>News</category>
       <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
@@ -62,33 +283,45 @@
       <title>Introducing Grok Voice Transcribe 2.0</title>
       <link>https://x.ai/news/grok-voice-transcribe-2</link>
       <description>Announcing SpaceXSI's newest speech-to-text model, with unparalleled accuracy and cost effectiveness.</description>
+      <content:encoded><![CDATA[<p>Today we're releasing Grok Voice Transcribe 2.0, our latest speech-to-text model. Across our real-world evaluations, Grok Voice Transcribe 2.0 is one of the most accurate transcription models available today and twice as accurate as Grok Voice Transcribe 1.0, at the same price.</p>
+<p>Grok Voice Transcribe 2.0 is built on the audio foundation model behind Grok Voice. Grok Voice already powers tens of thousands of customer-support calls a day, transcribes millions of hours of video narration, and runs voice agents in physical products, including the Grok assistant in Tesla vehicles. It is trained on a unique dataset of live, noisy, multilingual audio recorded across a diverse set of environments and refined with post-training.</p>
+<p>The result is one of the most accurate transcription models for speech in real-world settings.</p>
+<h2 id="accuracy">Accuracy</h2>
+<p>Most transcription models do well on clean, single-speaker audio. Real-world audio is harder: flaky phone lines, competing voices, local accents, and phone numbers or email addresses read aloud. We built Grok Voice Transcribe 2.0 for the hardest audio across conditions and environments.</p>
+<p>On the public Artificial Analysis leaderboard, Grok Voice Transcribe 2.0 ranks first for accuracy among 32 streaming models.</p>
+<figure><figcaption>Accuracy vs. priceUp and to the right is better.</figcaption></figure>
+<h3 id="internal-evaluations">Internal evaluations</h3>
+<p>In addition to public benchmarks, we measure word error rate on four internal sets drawn from production traffic: telephony audio from customer-support calls, conversations with Grok, spoken credentials such as account codes and email addresses, and short multilingual voice commands. Grok Voice Transcribe 2.0 improves on Grok Voice Transcribe 1.0 across all four, and on telephony it leads every model we tested.</p>
+<figure><figcaption>Telephony (8 kHz)Customer support calls · EnglishWER, lower is better</figcaption><ol><li>Grok Voice Transcribe 2.07.1%</li><li>Grok Voice Transcribe 1.010.6%</li><li>Gemini 3.5 Transcribe15.9%</li><li>MAI-Transcribe-29.3%</li><li>ElevenLabs Scribe v212.6%</li><li>Deepgram Nova-312.4%</li><li>Whisper Large v315.8%</li></ol></figure>
+<figure><figcaption>ConversationalConversations with Grok · EnglishWER, lower is better</figcaption><ol><li>Grok Voice Transcribe 2.03.3%</li><li>Grok Voice Transcribe 1.08.7%</li><li>Gemini 3.5 Transcribe5.7%</li><li>MAI-Transcribe-27.0%</li><li>ElevenLabs Scribe v222.7%</li><li>Deepgram Nova-318.3%</li><li>Whisper Large v310.2%</li></ol></figure>
+<figure><figcaption>CredentialsPhone numbers, emails, addresses · EnglishWER, lower is better</figcaption><ol><li>Grok Voice Transcribe 2.03.2%</li><li>Grok Voice Transcribe 1.07.2%</li><li>Gemini 3.5 Transcribe10.4%</li><li>MAI-Transcribe-22.6%</li><li>ElevenLabs Scribe v24.0%</li><li>Deepgram Nova-39.6%</li><li>Whisper Large v37.6%</li></ol></figure>
+<figure><figcaption>Short PhrasesVoice-assistant utterances · 19 languagesWER, lower is better</figcaption><ol><li>Grok Voice Transcribe 2.06.8%</li><li>Grok Voice Transcribe 1.020.6%</li><li>Gemini 3.5 Transcribe7.8%</li><li>MAI-Transcribe-27.2%</li><li>ElevenLabs Scribe v27.1%</li><li>Deepgram Nova-39.6%</li><li>Whisper Large v39.7%</li></ol></figure>
+<h2 id="multilingual">Multilingual</h2>
+<p>Grok Voice Transcribe 2.0 transcribes dozens of languages, detects the language automatically, and follows mid-recording switches in a single pass. Multilingual accuracy is its largest improvement over Grok Voice Transcribe 1.0.</p>
+<figure><figcaption>Transcription accuracy by languageShort voice commands · word error rate, lower is betterWER</figcaption><ul><li>Grok Voice Transcribe 2.0</li><li>Grok Voice Transcribe 1.0</li><li>ElevenLabs Scribe v2</li><li>Deepgram Nova-3</li></ul><ol><li>Italian2.0%</li><li>Chinese2.3%</li><li>Japanese2.6%</li><li>Spanish2.8%</li><li>Portuguese3.1%</li><li>Arabic4.2%</li><li>Polish5.0%</li><li>Russian6.0%</li><li>Turkish6.5%</li><li>Swedish6.9%</li><li>French6.9%</li><li>Cantonese7.3%</li><li>Hebrew8.5%</li><li>Finnish8.7%</li><li>Dutch8.8%</li><li>Hindi8.8%</li><li>German10.0%</li><li>Norwegian11.8%</li><li>Danish17.1%</li></ol></figure>
+<p>Short phrases such as in-car commands give the model little context to identify the language. On our short-phrase set, word error rate drops from 20.6% to 6.8%.</p>
+<h2 id="features">Features</h2>
+<p>Grok Voice Transcribe 2.0 supports advanced configuration and controls. Existing Speech-to-Text API integrations get the accuracy improvement with no code changes:</p>
+<ul>
+<li><strong>Batch and streaming.</strong> Transcribe recorded files and URLs, or transcribe an audio stream in real time.</li>
+<li><strong>Word-level timestamps.</strong> Each word has precise start/end times and confidence scores.</li>
+<li><strong>Speaker diarization.</strong> Label each speaker in the transcript, at no additional cost.</li>
+<li><strong>Multichannel transcription.</strong> Transcribe up to 8 channels independently.</li>
+<li><strong>Key term biasing.</strong> Pass up to 100 domain terms per request, such as product names or medical vocabulary.</li>
+<li><strong>Text formatting.</strong> Numbers, dates, currencies, phone numbers, and email addresses are returned in written form.</li>
+<li><strong>Filler word removal.</strong> Omit fillers such as "um" and "uh" from the transcript.</li>
+<li><strong>Smart turn detection.</strong> Detect the end of a speaker's turn for voice agents.</li>
+</ul>
+<h2 id="grok-voice-powers-atlassian-loom">Grok Voice powers Atlassian Loom</h2>
+<p><a href="https://www.loom.com/">Atlassian Loom</a> is widely used for recording and sharing screen recordings. Atlassian found Grok Voice Transcribe 2.0 more accurate than their existing solution for transcribing Loom videos. Accurate transcripts open up new AI workflows: record an action plan in Loom, pipe the transcript into Cursor, and it makes the code updates directly.</p>
+<h2 id="price">Price</h2>
+<p>Grok Voice Transcribe 2.0 pricing is identical to Grok Voice Transcribe 1.0. Batch transcription remains $0.10 per hour of audio and streaming $0.20 per hour, with diarization, timestamps, and key terms included.</p>
+<figure><figcaption>BatchUSD per hour of audioLower is better</figcaption><ol><li>Grok Voice Transcribe 2.0$0.10</li><li>Grok Voice Transcribe 1.0$0.10</li><li>ElevenLabs Scribe v2$0.22</li><li>Deepgram Nova-3$0.26</li></ol></figure>
+<figure><figcaption>StreamingUSD per hour of audioLower is better</figcaption><ol><li>Grok Voice Transcribe 2.0$0.20</li><li>Grok Voice Transcribe 1.0$0.20</li><li>ElevenLabs Scribe v2$0.39</li><li>Deepgram Nova-3$0.46</li></ol></figure>
+<p>Grok Voice Transcribe 2.0 will soon be the default in the Speech-to-Text API, and Grok Voice Transcribe 1.0 will be deprecated in the coming weeks. To stay on it during the transition, pin <code>grok-voice-transcribe-1.0</code>.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-voice-transcribe-2</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Memory in Grok Build</title>
-      <link>https://x.ai/news/grok-build-memory</link>
-      <description>Grok Build now carries conventions, decisions, and project facts from one session to the next. Notes are written in the background as you work and read back when you return to the project.</description>
-      <content:encoded><![CDATA[<p>Grok Build now has memory. As you work, it keeps notes on the conventions, decisions, and project facts that come up, and later sessions read those notes before touching related code. Grok Build gets better the more you use it.</p>
-<h2 id="what-it-remembers">What it remembers</h2>
-<p>Memory holds the details most likely to matter in a later session: how the team writes and reviews code, decisions and the reasoning behind them, and durable facts about the project, from where a subsystem lives to which command runs the suite. Task state, tentative conclusions, secrets, and anything the repository or its docs already cover are left out.</p>
-<p>Notes are kept per project, plus a global set for preferences that apply everywhere.</p>
-<h2 id="written-in-the-background">Written in the background</h2>
-<p>Capture runs after a turn completes and never blocks the session. Grok reviews the finished turn, writes anything worth keeping as a markdown note, and continues. Over time, <code>/dream</code> folds those notes into topic files, one per subject, so each project ends up with a small set of organized references.</p>
-<p>When you return to a project, Grok reads the topics that cover the area it is about to work in. Instructions in the current conversation take precedence over anything in a note.</p>
-<h2 id="browsing-memory">Browsing memory</h2>
-<p><code>/memory</code> opens a read-only browser of every memory file, grouped by scope, with a preview of the selected file. It is the fastest way to see what a session produced, and to find the file to edit when a note is wrong.</p>
-<h2 id="new-commands">New commands</h2>
-<ul>
-<li><code>/memory</code> opens the browser above.</li>
-<li><code>/dream</code> organizes recent notes into topic files, for example <code>topics/testing.md</code>. Dream also runs on its own periodically in the background.</li>
-</ul>
-<h2 id="availability">Availability</h2>
-<p>Memory is available in Grok Build now. It applies to new sessions: run <code>/new</code> or start a fresh <code>grok</code>, and notes begin after the first completed turn.</p>]]></content:encoded>
-      <guid isPermaLink="true">https://x.ai/news/grok-build-memory</guid>
-      <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Designing Grok Bot for a world of persistent agents</title>
@@ -96,12 +329,12 @@
       <description>How we designed Grok Bot for agents that persist beyond a single session — from a chat history to a Bot roster, presence, a computer of the Bot’s own, and work that starts without a prompt.</description>
       <content:encoded><![CDATA[<p>When we started designing Grok Bot, one of the central questions was how the interface should shape the relationship between user and agent. Most AI interfaces are organized around a chat session the user operates. Each session begins with setup, unfolds as the user looks on, and ends when the conversation stops.</p>
 <p>We wanted to design for an agent that persists beyond any one session and can carry responsibility on its own. That meant reconsidering some of the basic objects and signals of the interface, including what belongs in the sidebar, how an agent shows progress, and when its work should become visible.</p>
-<img src="https://x.ai/_next/static/media/wallpaper-light-noon.27_hyf9uycov-.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/wallpaper-dark-night.2tq8j5y-604e-.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/user-peng.3rw63gdxpcheg.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/wallpaper-gray.13vta0mrxymev.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/wallpaper-dark-night.2tq8j5y-604e-.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/dock-icons.0cwlcw-73qj01.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
+<img src="https://x.ai/_next/static/media/wallpaper-light-noon.27_hyf9uycov-.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/wallpaper-dark-night.2tq8j5y-604e-.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/user-peng.3rw63gdxpcheg.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/wallpaper-gray.13vta0mrxymev.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/wallpaper-dark-night.2tq8j5y-604e-.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/dock-icons.0cwlcw-73qj01.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
 <h2 id="rethinking-the-primitives">Rethinking the primitives</h2>
 <p>AI products have accumulated a large vocabulary in a short time. Chats, sessions, models, context windows, memories, system prompts, projects, skills, connectors, agents, tools, sandboxes, permissions, and automations all describe real parts of these systems.</p>
 <p>But exposing each one as a separate product concept asks users to understand more than they need to. We started by asking which concepts a person actually needs in order to work with an agent.</p>
@@ -127,66 +360,66 @@
 </ol>
 <h3 id="who-is-this">Who is this</h3>
 <p>A roster only works if it can be scanned quickly. As the roster grows, we did not want people to have to read every name each time they opened the product. They should be able to recognize a Bot from its avatar almost peripherally.</p>
-<img src="https://x.ai/_next/static/media/initials-1.0yig-qj1joruk.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/initials-2.1txviuzdipoiw.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/initials-3.38z4vaotfsn1v.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/initials-4.01qrbimmhtavw.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/initials-5.3jwzv-u8m85v8.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/initials-6.19sekhuc8jakl.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/emoji-1.3h5blj8bz5-jf.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/emoji-2.39jbp_6rdd-5c.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/emoji-3.28sgvmrs9mln9.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/emoji-4.2avjpk08w6cek.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/emoji-5.01zc07ny7g1nn.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/emoji-6.09640mz61fg7f.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/agentb-1.3r4tz4_d9u_-z.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/agentb-2.3fmjch4q22wof.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/agentb-3.3riz-3zy_f268.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/agentb-4.2--kd8w9v-eaw.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/agentb-5.0d3thxc1-7umo.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/agentb-6.2hz5ggcwjuefo.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/base-1.13x8p2khem12n.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/base-2.0_m9l5xohcj95.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/base-3.35r25_i92f7lp.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/base-4.1p9fcypmuoe49.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/base-5.1fhzuvuy00j0n.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/base-6.3t9tmxu30heol.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/new3d-1.1zc81r05mlxf2.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/new3d-2.27lpziqdwd0j0.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/new3d-3.1u9ugv0y8018y.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/new3d-4.0o6i10hvi0pyz.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/new3d-5.0dfi-x29-s1jo.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/new3d-6.30xsvxdcjr7_i.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/blob-1.179mb5k-55q0s.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/blob-2.0f9k73iqne5ic.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/blob-3.3ccg438vd4bnj.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/blob-4.26votlluxpf3p.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/blob-5.3td20ca0sy08_.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/blob-6.24umj72ldwxsm.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/line-1.2vlri0g4yob5c.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/line-2.0k59bd-g6w77s.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/line-3.00_foixq2-eza.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/line-4.3na4nl1j5at_t.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/line-5.3rjal0p5m-286.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/line-6.2ehf_3xbvejl2.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/s32-1.2utembwuppxxx.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/s32-2.3iy5no1sbn35f.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/s32-3.0e7acsgpg5bqv.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/s32-4.21x56bl2zkenr.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/s32-5.10zlplp724o1m.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/s32-6.26kxeg4kxjnex.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/mix-1.11lta7nrjb9pn.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/mix-2.1tpo6-fp8vgup.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/mix-3.32f6whniadrub.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/mix-4.1pily-uyp88-h.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/mix-5.2sq51vj2aq2dn.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/mix-6.1e2kj0mwyz2mi.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/agenta-1.1iuswpcl3hq8o.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/agenta-2.346vsyk23d7i_.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/agenta-3.20lqy9orb-_2u.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/agenta-4.44r1bdv8r6u-c.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/agenta-5.3at_es63n-ehm.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img src="https://x.ai/_next/static/media/agenta-6.3m1estnwuqiu3.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
+<img src="https://x.ai/_next/static/media/initials-1.0yig-qj1joruk.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/initials-2.1txviuzdipoiw.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/initials-3.38z4vaotfsn1v.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/initials-4.01qrbimmhtavw.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/initials-5.3jwzv-u8m85v8.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/initials-6.19sekhuc8jakl.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/emoji-1.3h5blj8bz5-jf.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/emoji-2.39jbp_6rdd-5c.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/emoji-3.28sgvmrs9mln9.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/emoji-4.2avjpk08w6cek.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/emoji-5.01zc07ny7g1nn.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/emoji-6.09640mz61fg7f.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/agentb-1.3r4tz4_d9u_-z.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/agentb-2.3fmjch4q22wof.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/agentb-3.3riz-3zy_f268.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/agentb-4.2--kd8w9v-eaw.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/agentb-5.0d3thxc1-7umo.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/agentb-6.2hz5ggcwjuefo.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/base-1.13x8p2khem12n.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/base-2.0_m9l5xohcj95.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/base-3.35r25_i92f7lp.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/base-4.1p9fcypmuoe49.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/base-5.1fhzuvuy00j0n.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/base-6.3t9tmxu30heol.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/new3d-1.1zc81r05mlxf2.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/new3d-2.27lpziqdwd0j0.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/new3d-3.1u9ugv0y8018y.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/new3d-4.0o6i10hvi0pyz.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/new3d-5.0dfi-x29-s1jo.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/new3d-6.30xsvxdcjr7_i.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/blob-1.179mb5k-55q0s.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/blob-2.0f9k73iqne5ic.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/blob-3.3ccg438vd4bnj.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/blob-4.26votlluxpf3p.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/blob-5.3td20ca0sy08_.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/blob-6.24umj72ldwxsm.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/line-1.2vlri0g4yob5c.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/line-2.0k59bd-g6w77s.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/line-3.00_foixq2-eza.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/line-4.3na4nl1j5at_t.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/line-5.3rjal0p5m-286.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/line-6.2ehf_3xbvejl2.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/s32-1.2utembwuppxxx.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/s32-2.3iy5no1sbn35f.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/s32-3.0e7acsgpg5bqv.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/s32-4.21x56bl2zkenr.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/s32-5.10zlplp724o1m.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/s32-6.26kxeg4kxjnex.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/mix-1.11lta7nrjb9pn.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/mix-2.1tpo6-fp8vgup.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/mix-3.32f6whniadrub.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/mix-4.1pily-uyp88-h.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/mix-5.2sq51vj2aq2dn.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/mix-6.1e2kj0mwyz2mi.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/agenta-1.1iuswpcl3hq8o.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/agenta-2.346vsyk23d7i_.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/agenta-3.20lqy9orb-_2u.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/agenta-4.44r1bdv8r6u-c.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/agenta-5.3at_es63n-ehm.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img src="https://x.ai/_next/static/media/agenta-6.3m1estnwuqiu3.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
 <p>At the same time, we wanted to keep the avatars consistent enough to read as one system. We studied character systems across illustration, animation, games, and interface design, exploring everything from initials and emojis to pixel art, watercolor, claymorphism, Noritake-style line art, silhouettes, and identicons.</p>
 <p>Most approaches solved one side of the problem better than the other. Watercolor and clay gave individual Bots plenty of character but carried too much detail at sidebar scale. Simpler systems sat more naturally in the interface, but often left the Bots looking interchangeable.</p>
 <p>The system we landed on keeps the basic construction consistent, using simple shapes and expressive eyes, then introduces distinction through controlled variations and accessories. Each Bot remains recognizable at a glance without appearing to come from a different visual world.</p>
@@ -207,7 +440,7 @@
 <li><strong>Modal:</strong> made checking in easy but treated the Bot’s workspace as a temporary interruption.</li>
 <li><strong>Full screen:</strong> gave the computer plenty of room but displaced the conversation entirely.</li>
 </ul>
-<img src="https://x.ai/_next/static/media/wallpaper-gray.13vta0mrxymev.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
+<img src="https://x.ai/_next/static/media/wallpaper-gray.13vta0mrxymev.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
 <p>The more prominent we made the computer, the more the product encouraged users to supervise it. We decided it should remain the Bot’s workspace, with the interface providing different levels of access as the user needed them.</p>
 <p>The final design has three levels, which allow the user to enter the Bot’s workspace without being drawn into operating it:</p>
 <ul>
@@ -215,13 +448,13 @@
 <li><strong>Preview:</strong> opening it reveals a pinned side panel where the user can follow the work without leaving the conversation.</li>
 <li><strong>Takeover:</strong> when the Bot needs help, the user can open the computer full screen, take control, and then hand it back.</li>
 </ul>
-<img src="https://x.ai/_next/static/media/wallpaper-gray.13vta0mrxymev.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
+<img src="https://x.ai/_next/static/media/wallpaper-gray.13vta0mrxymev.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
 <p>We also designed wallpapers that shift throughout the day, becoming lighter in the morning and darker at night. The detail gives the Bot’s computer its own sense of time and makes it feel separate from the user’s desktop.</p>
-<img alt="light day" src="https://x.ai/_next/static/media/wall-strip-1.3gno9o6tamsil.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img alt="light noon" src="https://x.ai/_next/static/media/wall-strip-2.06luvae_idfx_.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img alt="light night" src="https://x.ai/_next/static/media/wall-strip-3.170lw02z5ufzv.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img alt="dark day" src="https://x.ai/_next/static/media/wall-strip-4.31folbdvqalze.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
-<img alt="dark noon" src="https://x.ai/_next/static/media/wall-strip-5.099mty7qqe_zp.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47"/>
+<img alt="light day" src="https://x.ai/_next/static/media/wall-strip-1.3gno9o6tamsil.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img alt="light noon" src="https://x.ai/_next/static/media/wall-strip-2.06luvae_idfx_.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img alt="light night" src="https://x.ai/_next/static/media/wall-strip-3.170lw02z5ufzv.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img alt="dark day" src="https://x.ai/_next/static/media/wall-strip-4.31folbdvqalze.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
+<img alt="dark noon" src="https://x.ai/_next/static/media/wall-strip-5.099mty7qqe_zp.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96"/>
 <p>It is closer to working with a coworker than operating a remote machine. You can tell that they are working, glance at their screen when you need context, and sit down when something requires your help.</p>
 <h2 id="the-shape-of-information">The shape of information</h2>
 <p>Early versions of Grok Bot responded to almost every request with prose. It described a five-day forecast instead of showing one and narrated a set of tasks instead of laying them out as a board. The user then had to restructure the answer. This led us to treat the form of a response as part of the answer.</p>
@@ -244,16 +477,35 @@
 <p>The line between operating an AI and delegating to a coworker keeps moving as models improve. Grok Bot reflects where we think it sits today. Designing Grok Bot from its earliest explorations through launch has been about finding that line and helping the interface change with it. As agents take on more responsibility, the interface should ask less of the person.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/designing-grok-bot</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
-      <media:content url="https://x.ai/_next/static/media/wallpaper-light-noon.27_hyf9uycov-.png?dpl=fabb4f30c26a852cb5afe652834650ec18823e47" type="image/png" medium="image"/>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
+      <media:content url="https://x.ai/_next/static/media/wallpaper-light-noon.27_hyf9uycov-.png?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96" type="image/png" medium="image"/>
     </item>
     <item>
       <title>Grok Bot for Enterprise</title>
       <link>https://x.ai/news/grok-bot-for-enterprise</link>
       <description>Grok Bot is now available for enterprises. Grok and Cursor Enterprise customers have free usage for the next two weeks, and can invite their whole organization, including people without an existing seat.</description>
+      <content:encoded><![CDATA[<p>Grok Bot is your team of helpful AI teammates. You delegate real tasks to them and they carry the job through end to end, working autonomously around the clock inside the same tools you use.</p>
+<p>Enterprises need the ability to govern Bots at scale and today's release adds access, network, and audit controls that make that possible.</p>
+<h2 id="a-bot-for-every-job">A Bot for every job</h2>
+<p>A Bot is a worker you create inside Grok Bot for a specific job. Each Bot runs on its own computer in the cloud and can use every app and website the same way you do. You message a Bot like a coworker, and it comes back when the work is done or it needs a decision from you.</p>
+<p>You'll usually manage several Bots for different jobs and each runs independently. To teach a Bot a workflow, have it follow along once. It saves the routine, takes your corrections, and runs it on its own from then on. When you've built a Bot that works well, you can hand it to the person next to you as a template. Bots can also message each other and share context, so you're not having to pass context between them.</p>
+<h2 id="how-customers-use-grok-bot">How customers use Grok Bot</h2>
+<p>Thousands of organizations have adopted Grok Bot since launch, including customers like Legora, Supermicro, and ServiceTitan. These teams use Grok Bot every day, and the heaviest use is outside engineering. Here are a few popular examples of the [millions] of bots created in the past few weeks:</p>
+<p><strong>Sales.</strong> Bots can watch webinars and podcasts by people at target accounts, then leave LinkedIn and email drafts for morning review. During a call, a Bot updates the deck from live notes so next steps are on the slide even before the meeting is over.</p>
+<p><strong>Recruiting.</strong> A Bot prospects overnight and builds a morning shortlist with outreach queued for review. It texts candidates good luck before they walk in, and after interviews it submits scorecards from that day's Gong calls.</p>
+<p><strong>Marketing.</strong> After a webinar, a Bot pulls the Zoom Q&amp;A and sends Slack messages to the AEs whose customers showed up. The messages include notes on the questions the customer asked as well as draft replies.</p>
+<p><strong>Finance.</strong> A specialized procurement Bot monitors vendor spend, usage, and renewals, then finds places to cut costs or negotiate better terms. It has surfaced tens of thousands of dollars in savings across SaaS, recurring purchases, and vendor services.</p>
+<p><strong>Engineering.</strong> Bots monitor PRs for bugs, security findings, failing builds, and merge conflicts, then keep every task moving until it's ready for review. Overnight audits improve code quality, performance, and security, giving engineers more time for the hardest problems.</p>
+<h2 id="secure-by-default">Secure by default</h2>
+<p>Each user's work in Grok Bot runs in its own secure and isolated environment, separate from every other user. A Bot has no access by default and reaches only the accounts you sign it into.</p>
+<p><a href="https://docs.x.ai/grok-bot/security">Full security architecture →</a></p>
+<h2 id="free-for-enterprise-for-the-next-2-weeks">Free for Enterprise for the next 2 weeks</h2>
+<p>Grok and Cursor Enterprise customers get Grok Bot free for the next two weeks and can invite their whole organization, including people without an existing seat.</p>
+<p>Activate Grok Bot today in your <a href="https://cursor.com/dashboard/bot">admin dashboard</a>.</p>
+<p>To learn more, <a href="https://cursor.com/contact-sales?product=grok-bot">contact sales</a>.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-bot-for-enterprise</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Biosecurity at the frontier</title>
@@ -295,7 +547,7 @@
 </ul>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/biosafety-at-the-frontier</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Grok 4.6 on Gemini Enterprise Agent Platform</title>
@@ -315,7 +567,7 @@
 <p>Grok 4.6 is now available to developers in Model Garden. To get started, visit the <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/grok/grok-4-6">Grok 4.6 model card</a>. We're excited to see what you build!</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-4-6-vertex-ai</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Grok 4.6 on Amazon Bedrock</title>
@@ -335,7 +587,7 @@
 <p>Grok 4.6 is now available to all developers in supported AWS Regions. Please visit AWS documentation to get started - we're excited to see what you build!</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-4-6-amazon-bedrock</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Grok 4.6 in GitHub Copilot</title>
@@ -345,7 +597,7 @@
 <a href="https://github.com/features/copilot">Open GitHub Copilot</a>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-4-6-github-copilot</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Introducing Grok 4.6</title>
@@ -353,7 +605,7 @@
       <description>Grok 4.6 builds on Grok 4.5 with a particular focus on long-running agents and more ambitious interactive and visual work.</description>
       <guid isPermaLink="true">https://x.ai/news/grok-4-6</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Introducing Grok Voice 2.0</title>
@@ -361,15 +613,29 @@
       <description>Introducing our most capable speech-to-speech voice model.</description>
       <guid isPermaLink="true">https://x.ai/news/grok-voice-think-fast-2</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Introducing Build Mode</title>
       <link>https://x.ai/news/grok-build-mode</link>
       <description>Create and share websites, apps, games, and interactive dashboards. Now in Early Beta for SuperGrok Heavy subscribers on grok.com, iOS, and Android.</description>
+      <content:encoded><![CDATA[<p>Today we're introducing <strong>Build Mode</strong>, a new way to create with <a href="https://grok.com/?referrer=website">Grok</a>. Tell Grok an idea, and it builds a working version live in your chat, on the web or your phone. When it's ready, publish it to a link anyone can open. Build Mode is available today in Early Beta for <strong>SuperGrok Heavy</strong> subscribers on the web, iOS, and Android.</p>
+<h2 id="describe-what-you-want">Describe what you want</h2>
+<p>Grok writes the code and builds a working preview inside the conversation. From there it keeps building with you: change the layout, add a feature, restyle anything.</p>
+<p>There's nothing to install and nothing to configure, and you never have to touch the code unless you want to.</p>
+<h2 id="what-people-are-building">What people are building</h2>
+<ul>
+<li><strong>Websites.</strong> Landing pages, portfolios, and business sites.</li>
+<li><strong>Apps.</strong> Working tools with real state and logic: planners, trackers, calculators, simulations, and internal utilities.</li>
+<li><strong>Games.</strong> Arcade racers, puzzles, and interactive 3D worlds.</li>
+<li><strong>Interactive dashboards.</strong> Leverage connectors so Grok can pull in the data that matters to your business and turn it into live charts and filterable views you can explore and share immediately.</li>
+</ul>
+<p>Publish to a grok.me link or a custom domain you own, then share it with your team or anyone else who needs it.</p>
+<h2 id="available-today-in-early-beta">Available today in early beta</h2>
+<p>During the Early Beta, Build Mode is available to <strong>SuperGrok Heavy</strong> subscribers. To try it, open <a href="https://grok.com/?referrer=website">grok.com</a> or the Grok app on iOS and Android and choose <strong>Build</strong> from the mode switcher. You can also learn more on the <a href="https://x.ai/product/build">Build Mode page</a>.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-build-mode</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Grok 4.5 in GitHub Copilot</title>
@@ -379,15 +645,22 @@
 <a href="https://github.com/features/copilot">Open GitHub Copilot</a>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-github-copilot</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Introducing Grok for Outlook</title>
       <link>https://x.ai/news/introducing-outlook-addin</link>
       <description>Use the Grok add-in for Microsoft Outlook to summarize long email threads, draft replies in your voice, and keep your inbox organized.</description>
+      <content:encoded><![CDATA[<p><strong>Today we're bringing Grok into Microsoft Outlook.</strong> The add-in puts an agent beside your inbox: it summarizes long threads, drafts replies in your voice, and keeps your mailbox organized.</p>
+<h2 id="catch-up-on-threads-and-clear-the-backlog">Catch up on threads and clear the backlog</h2>
+<p>Open a thread that ran all week and ask what happened. Grok comes back with the decisions, the owners, and what is still waiting on you. When the backlog builds up, it can sweep recent mail in one pass — archiving finished conversations, junking the noise, and calling out the messages that need a reply. The add-in also reads attachments and searches the web and X, so you can look things up without leaving Outlook.</p>
+<h3 id="replies-that-sound-like-you">Replies that sound like you</h3>
+<p>A few rough words are enough. Grok turns them into a reply that matches how you write, or composes a new message from scratch. From there, ask for tweaks: a tighter subject line, different recipients, a warmer tone. Nothing sends until you hit send.</p>
+<h2 id="get-started">Get started</h2>
+<p>Grok for Outlook is a Microsoft 365 add-in, available today to all paid X and SuperGrok users. <a href="https://marketplace.microsoft.com/en-us/product/office/WA200011330?tab=Overview">Add it from the Microsoft Marketplace</a>, and work directly with Grok in your mailbox. Also available for <a href="https://x.ai/product/grok/word">Word</a>, <a href="https://x.ai/product/grok/excel">Excel</a>, and <a href="https://x.ai/product/grok/powerpoint">PowerPoint</a>.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/introducing-outlook-addin</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Introducing Grok 4.5</title>
@@ -395,7 +668,7 @@
       <description>Grok 4.5 is SpaceXSI's smartest model built for coding, agentic tasks, and knowledge work.</description>
       <guid isPermaLink="true">https://x.ai/news/grok-4-5</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Grok Build is Now Open Source</title>
@@ -404,15 +677,22 @@
       <content:encoded><![CDATA[<a href="https://github.com/xai-org/grok-build">View on GitHub</a>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-build-open-source</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>21 New Flagship Grok Voices</title>
       <link>https://x.ai/news/new-flagship-voices</link>
       <description>New multilingual voices for Grok Voice, plus improved naturalness for the original five.</description>
+      <content:encoded><![CDATA[<p>Today, we're releasing <strong>21 new flagship voices</strong> for Grok Voice, joining the original five. All of them are multilingual and available now in the realtime <a href="https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech?campaign=new-voices-blog">Voice Agent API</a>, the <a href="https://docs.x.ai/developers/model-capabilities/audio/text-to-speech?campaign=new-voices-blog">Text to Speech API</a>, and the new <a href="https://console.x.ai/team/default/voice/agents?campaign=new-voices-blog&amp;utm_source=website&amp;utm_medium=referral&amp;utm_campaign=new-voices-blog"><strong>Grok Voice Agent Builder</strong></a>. Meet the newcomers in the lineup:</p>
+<h2 id="a-voice-for-every-use-case">A voice for every use case</h2>
+<p>Each voice was cast for a specific job: support, characters, commentary, advertising, education. <a href="https://docs.x.ai/developers/model-capabilities/audio/text-to-speech?campaign=new-voices-blog">Speech tags</a> like <code>[pause]</code> and <code>&lt;whisper&gt;</code> can be used to control the delivery. Hear five of them in their element:</p>
+<p>Every voice is natively multilingual, supporting all of Grok Voice's 25+ languages.</p>
+<h2 id="improved-naturalness-for-the-original-five">Improved naturalness for the original five</h2>
+<p>Ara, Eve, Leo, Rex, and Sal got an upgrade alongside the new voices. They've been retrained with an improved recipe, so pacing, phrasing, and emphasis are more natural.</p>
+<p>To build a custom voice agent with one of the new voices, use the <strong>Grok Voice Agent Builder</strong> in the <a href="https://console.x.ai/team/default/voice/agents?campaign=new-voices-blog&amp;utm_source=website&amp;utm_medium=referral&amp;utm_campaign=new-voices-blog">xAI console</a>. You can also <a href="https://docs.x.ai/developers/model-capabilities/audio/custom-voices?campaign=new-voices-blog">clone your own voice</a> from about a minute of audio.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/new-flagship-voices</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Grok on Databricks</title>
@@ -425,15 +705,22 @@
 <p>For more on Agent Bricks, see the <a href="https://www.databricks.com/blog/agent-bricks-dais-2026">Databricks announcement</a>.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-databricks</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Introducing Grok for PowerPoint</title>
       <link>https://x.ai/news/introducing-powerpoint-addin</link>
       <description>Grok now works inside Microsoft PowerPoint — turn outlines into slides, expand the deck, and tighten the narrative without leaving the app.</description>
+      <content:encoded><![CDATA[<p><strong>Today we're bringing Grok into Microsoft PowerPoint.</strong> Using the add-in next to your deck, use Grok to research, write, and perfect your slides.</p>
+<h2 id="go-from-prompts-to-powerpoints">Go from prompts to PowerPoints</h2>
+<p>Share an outline with Grok to generate full slide decks, complete with research from web or X searches, diagrams, and even images. Or, work with Grok to add single slides, apply styles and themes, or restructure sections with a single instruction. Grok will come back to you to ask clarifying questions.</p>
+<h3 id="research-writing-and-styling">Research, writing, and styling</h3>
+<p>Grok can help you improve styling, tighten slide narratives, and even search for up-to-date information from the web. The add-in is also able to leverage your <a href="https://grok.com/connectors">Grok connectors</a> - ask it to write slides based on recent emails, or files in your SharePoint or Google Drive.</p>
+<h2 id="get-started">Get started</h2>
+<p>Grok for PowerPoint is a free Microsoft 365 add-in. <a href="https://marketplace.microsoft.com/en-us/product/office/WA200011057?tab=Overview">Add it from the Microsoft Marketplace</a>, and work directly with Grok in your presentations. Also available for <a href="https://x.ai/product/grok/word">Word</a> and <a href="https://x.ai/product/grok/excel">Excel</a>.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/introducing-powerpoint-addin</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Agent Dashboard in Grok Build</title>
@@ -455,7 +742,7 @@
 <p>The Agent Dashboard ships with Grok Build. Install it with a single command, then run <code>grok dashboard</code>, or <code>/dashboard</code> from any session you already have open.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/agent-dashboard</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Use Grok in Warp</title>
@@ -472,7 +759,7 @@
 <p>That's it! More agents and integrations are coming soon to SuperGrok and X Premium subscribers. To subscribe, visit the <a href="https://x.ai/pricing">pricing page</a>.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-warp</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Grok Build Plugin Marketplace</title>
@@ -502,7 +789,7 @@ grok plugin install &lt;name&gt; --trust
 <p>New to Grok Build? Visit <a href="https://x.ai/build">x.ai/build</a> to get started.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-plugin-marketplace</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Composer 2.5</title>
@@ -512,7 +799,7 @@ grok plugin install &lt;name&gt; --trust
 <p>Try it by typing <code>/model</code> and then selecting Composer 2.5 in the menu.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/composer-2-5</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Introducing Grok Build</title>
@@ -534,7 +821,7 @@ Once a plan is approved, every change shows up as a clean diff.</p>
 <p>SuperGrok and X Premium Plus subscribers can install Grok Build with the command above and start building. If you don't have SuperGrok yet, <a href="https://grok.com/supergrok?referrer=grok-build">upgrade here</a> — we're excited to see what you create.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-build-cli</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Use Grok in OpenClaw</title>
@@ -559,7 +846,7 @@ Once a plan is approved, every change shows up as a clean diff.</p>
 <p>More open-source agents and integrations are coming soon.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-openclaw</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>New Compute Partnership with Anthropic</title>
@@ -573,15 +860,34 @@ Once a plan is approved, every change shows up as a clean diff.</p>
 <p>SpaceX is the only organization with the launch cadence, mass-to-orbit economics, and constellation operations experience to make orbital compute a near-term engineering program rather than a research concept. If engineering challenges can be overcome, space-based compute offers near-limitless sustainable power with less impact on Earth.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/anthropic-compute-partnership</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Connectors in web, iOS, and Android</title>
       <link>https://x.ai/news/grok-connectors</link>
       <description>Deep integrations that bring the apps you use every day directly into Grok.</description>
+      <content:encoded><![CDATA[<p><strong>Today, we're excited to launch Connectors</strong> — deep integrations that bring the apps you use every day directly into Grok. Connectors let Grok work with your tools end-to-end, turning fragmented workflows into seamless experiences. Read and summarize emails, update slides, organize your calendar, edit spreadsheets, and much more — all without constant copy-pasting.</p>
+<h2 id="available-on-grok-web-ios-and-android">Available on Grok Web, iOS, and Android</h2>
+<p>Connectors are now live on <strong>Grok Web, iOS, and Android</strong>.</p>
+<ul>
+<li><strong>Web</strong>: Sign in, click the <strong>+</strong> button, select <strong>Connectors</strong>, and click <strong>+ Add connector</strong> to get started. <a href="https://grok.com/connectors">Try it now</a>.</li>
+<li><strong>iOS and Android</strong>: Go to <strong>Settings → Connectors</strong> and connect the services you want to use with Grok.</li>
+</ul>
+<h2 id="the-following-connectors-are-now-available">The following Connectors are now available</h2>
+<ul>
+<li><strong>SharePoint</strong>:  Grok can search, read, and synthesize the latest files, lists, and pages across your organization. With write permissions enabled, Grok can also create, edit, and update documents, lists, and pages. Advanced document editing capabilities are powered by Grok 4.3.</li>
+<li><strong>Outlook</strong>: Search your inbox, calendar, and meetings with full context. Grok can draft and send emails, create calendar invites, or help you triage and prioritize your inbox.</li>
+<li><strong>OneDrive</strong>: Instant access to all your personal and shared files. Ask Grok to analyze spreadsheets, presentations, reports, and more without ever leaving the chat.</li>
+<li><strong>Google Workspace</strong>: Connect Gmail, Drive, Docs, Sheets, and Calendar with one integration. Grok can read and write emails, documents, spreadsheets, and events.</li>
+<li><strong>Notion</strong>: Work directly in your Notion workspace. Search or edit pages, databases, and wikis across you and your team’s docs.</li>
+<li><strong>GitHub</strong>: Connect your repositories, issues, and pull requests. Grok can search code, summarize PRs, review changes, and help you stay on top of your development workflow.</li>
+<li><strong>Linear</strong>: Connect your Linear workspace to bring tasks, issues, roadmaps, and projects directly into Grok. Grok can search through your backlog, summarize sprint progress, draft updates, and create new issues.</li>
+</ul>
+<p>In addition to all the connectors above, we’re also launching <strong>Bring Your Own MCP</strong>: Connect any custom Model Context Protocol server to Grok. No matter what your team uses - a homegrown knowledge base, proprietary APIs, or an internal MCP gateway - Grok can plug straight into your own tools and workflows.</p>
+<p>To read documentation about connectors visit <a href="https://docs.x.ai/grok/connectors">https://docs.x.ai/grok/connectors</a></p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-connectors</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Grok Imagine Quality Mode API</title>
@@ -635,7 +941,7 @@ print(response.url)
 <p>Welcome to the next level of Grok Imagine. Try Grok Imagine <strong>Quality Mode</strong> on API.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-imagine-quality-mode</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
       <media:content url="https://data.x.ai/releases/imagine/quality-mode/woman-by-pool.webp" type="image/webp" medium="image"/>
     </item>
     <item>
@@ -655,7 +961,7 @@ print(response.url)
 <p>You can't clone a voice from a pre-existing recording, and you can't clone someone else's voice.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-custom-voices</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>xAI joins SpaceX</title>
@@ -664,7 +970,7 @@ print(response.url)
       <content:encoded><![CDATA[<p>Read the full update <a href="https://spacex.com/updates#xai-joins-spacex">here</a>.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/xai-joins-spacex</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Supporting the DOW's mission with AI</title>
@@ -686,7 +992,7 @@ Americans have led the world through all of society’s great technological inno
 <p><em>xAI is proud to continue this legacy – which is why we are the only company building on this legacy here in the US and turning shovels into tokens entirely inside our United States.</em></p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/us-gov-dept-of-war</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
       <media:content url="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/dow-33656674.webp" type="image/webp" medium="image"/>
     </item>
     <item>
@@ -736,17 +1042,17 @@ Americans have led the world through all of society’s great technological inno
 <li>Audio models with even stronger performance in pronunciation and latency</li>
 </ul>
 <p>We can’t wait to hear what you build!</p>
-<img alt="Livekit Logo" height="32" src="https://x.ai/_next/static/media/livekit.1hce6gfuiwow7.svg?dpl=fabb4f30c26a852cb5afe652834650ec18823e47" width="32"/>]]></content:encoded>
+<img alt="Livekit Logo" height="32" src="https://x.ai/_next/static/media/livekit.1hce6gfuiwow7.svg?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96" width="32"/>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-voice-agent-api</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
-      <media:content url="https://x.ai/_next/static/media/livekit.1hce6gfuiwow7.svg?dpl=fabb4f30c26a852cb5afe652834650ec18823e47" type="image/svg+xml" medium="image"/>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
+      <media:content url="https://x.ai/_next/static/media/livekit.1hce6gfuiwow7.svg?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96" type="image/svg+xml" medium="image"/>
     </item>
     <item>
       <title>xAI and El Salvador Pioneer the World's First Nationwide AI Education Program</title>
       <link>https://x.ai/news/el-salvador-partnership</link>
       <description>Announcing Our Transformative Partnership with the Government of El Salvador.</description>
-      <content:encoded><![CDATA[<img alt="xAI and El Salvador logos" height="120" src="https://x.ai/_next/static/media/el-salvador-banner.03kqq9365tu8e.svg?dpl=fabb4f30c26a852cb5afe652834650ec18823e47" width="331"/>
+      <content:encoded><![CDATA[<img alt="xAI and El Salvador logos" height="120" src="https://x.ai/_next/static/media/el-salvador-banner.03kqq9365tu8e.svg?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96" width="331"/>
 <p>Today, xAI is thrilled to announce a groundbreaking partnership with the Government of El Salvador to launch the world's first nationwide AI-powered education program. Over the next two years, we'll deploy Grok across more than 5,000 public schools, delivering personalized learning to over one million students and empowering thousands of teachers as collaborative partners in education.</p>
 <p>This initiative will create adaptive, curriculum-aligned tutoring that adjusts to each student's pace, preferences, and mastery level—ensuring every child, from urban centers to rural communities, receives world-class education tailored to their needs. By co-developing this system with El Salvador, we'll generate new methodologies, datasets, and frameworks to guide responsible AI use in classrooms globally, with a focus on local contexts, safety, and human-centered impact.</p>
 <p>At xAI, our mission is to advance scientific discovery and deepen our collective understanding of the universe. This partnership embodies that purpose by harnessing Grok's frontier capabilities to accelerate learning at scale, bridging educational gaps, and fostering innovation that benefits humanity. It's a step toward making advanced AI accessible to all, reimagining how nations build knowledge for generations to come.</p>
@@ -763,8 +1069,8 @@ Americans have led the world through all of society’s great technological inno
 <p>Onward.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/el-salvador-partnership</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
-      <media:content url="https://x.ai/_next/static/media/el-salvador-banner.03kqq9365tu8e.svg?dpl=fabb4f30c26a852cb5afe652834650ec18823e47" type="image/svg+xml" medium="image"/>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
+      <media:content url="https://x.ai/_next/static/media/el-salvador-banner.03kqq9365tu8e.svg?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96" type="image/svg+xml" medium="image"/>
     </item>
     <item>
       <title>Grok 4.1 Fast and Agent Tools API</title>
@@ -823,7 +1129,7 @@ chat = client.chat.create(
 <p>We can’t wait to see what you build. Please share your creations and feedback with the community on X!</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-4-1-fast</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Grok goes Global with KSA</title>
@@ -831,7 +1137,7 @@ chat = client.chat.create(
       <description>Announcing Our Landmark Partnership with Saudi Arabia and HUMAIN</description>
       <content:encoded><![CDATA[<p><strong>Today, xAI is proud to announce a landmark framework agreement with Kingdom of Saudi Arabia and HUMAIN, a PIF company focused on full-stack AI solutions.</strong></p>
 <img alt="PIF Logo" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,width=80,height=80,f=auto/v1/website/piflogo-fdb05a40.png"/>
-<img alt="Grok Logo" height="80" src="https://x.ai/_next/static/media/GROKLogo.1686pj7pmiyvt.svg?dpl=fabb4f30c26a852cb5afe652834650ec18823e47" width="80"/>
+<img alt="Grok Logo" height="80" src="https://x.ai/_next/static/media/GROKLogo.1686pj7pmiyvt.svg?dpl=0c0ac50f3a8cd1b1c0fd97673f29885397d81b96" width="80"/>
 <img alt="Humain Logo" src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,width=80,height=80,f=auto/v1/website/humainlogo-f13fdd4d.png"/>
 <p>Together, we will design, build, and operate a new generation of low-cost, hyperscale GPU data centers in the Kingdom of Saudi Arabia.</p>
 <p>Beyond infrastructure, we are deploying Grok nationwide across Saudi Arabia. This collaboration establishes a unified national AI layer that supplies every public and private entity with advanced decision-making capabilities, positioning the Kingdom at the forefront of global AI transformation. Grok will also integrate into HUMAIN’s agent platform, HUMAIN ONE, bringing real-time intelligence, autonomous workflows, and advanced AI copilots to government, enterprises, and society at large.</p>
@@ -844,7 +1150,7 @@ chat = client.chat.create(
 <p><strong>Onward.</strong><br/><em>xAI Team</em></p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-goes-global</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
       <media:content url="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,width=80,height=80,f=auto/v1/website/piflogo-fdb05a40.png" type="image/png" medium="image"/>
     </item>
     <item>
@@ -919,7 +1225,7 @@ chat = client.chat.create(
 <p>You can read the Grok 4.1 model card <a href="https://data.x.ai/2025-11-17-grok-4-1-model-card.pdf">here</a>.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-4-1</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
       <media:content url="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,width=1200,height=675,f=auto/v1/website/sf1-94bf8d2c.webp" type="image/webp" medium="image"/>
     </item>
     <item>
@@ -939,7 +1245,7 @@ chat = client.chat.create(
 <p><strong>We’re also seeking talented mission driven engineers who want to join the cause. If you’re excited by solving hard problems to empower our nation’s hardest workers, we’d love to hear from you. Reach out to us over <a href="mailto:usg-careers@x.ai">email</a> or apply online directly <a href="https://job-boards.greenhouse.io/xai/jobs/4676513007">here</a>. We’d love to hear from you.</strong></p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/onegov</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
       <media:content url="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/gov-f49a723d.webp" type="image/webp" medium="image"/>
     </item>
     <item>
@@ -969,7 +1275,7 @@ chat = client.chat.create(
 <p><strong>We’re also seeking talented mission driven engineers who want to join the cause. If you’re excited by solving hard problems to empower our nation’s hardest workers, we’d love to hear from you. Reach out to us over <a href="mailto:usg-careers@x.ai">email</a> or apply online directly <a href="https://job-boards.greenhouse.io/xai/jobs/4676513007">here</a>. We’d love to hear from you.</strong></p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/government</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>xAI raises $6B Series C</title>
@@ -991,7 +1297,7 @@ chat = client.chat.create(
 <p>xAI is hiring aggressively and seeks mission-oriented individuals ready to join an elite team with the highest talent density focused on making a transformational impact on the future of humanity. Those interested can apply today at <a href="https://x.ai/careers">x.ai/careers</a>.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/series-c</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Grok-1.5 Vision Preview</title>
@@ -1031,7 +1337,7 @@ if __name__ == "__main__":
 <p>If you want to be a part of this journey, we are <a href="https://x.ai/careers">hiring</a>.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-1.5v</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
       <media:content url="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,width=1920,height=2560,f=auto/v1/website/grok1.5v_guessing-4609fc8f.webp" type="image/webp" medium="image"/>
     </item>
     <item>
@@ -1054,7 +1360,7 @@ if __name__ == "__main__":
 <p><em>Note that the GPT-4 scores are taken from the March 2023 release. For MATH and GSM8K, we present maj@1 results. For HumanEval, we report pass@1 benchmark scores.</em></p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-1.5</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
       <media:content url="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/context-4d7ed84c.jpg" type="image/jpeg" medium="image"/>
     </item>
     <item>
@@ -1073,7 +1379,7 @@ if __name__ == "__main__":
 </ul>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok-os</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Announcing Grok</title>
@@ -1128,24 +1434,49 @@ You can join the Grok waitlist <a href="https://grok.x.ai">here</a>.
 This release just represents the first step for xAI. Looking ahead, we have an exciting roadmap and will be rolling out new capabilities and features in the coming months.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/grok</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Introducing The X Subscription</title>
-      <link>https://x.ai/news/x-subscription</link>
-      <description>Grok, Grok Bot, Cursor, and X Premium, all on one plan.</description>
-      <content:encoded><![CDATA[<a href="https://x.ai/pricing">Compare plans</a>]]></content:encoded>
-      <guid isPermaLink="true">https://x.ai/news/x-subscription</guid>
-      <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Team Bots: shared AI teammates that learn as they work</title>
       <link>https://x.ai/news/team-bots</link>
       <description>Give a Grok Bot the files, apps, and expertise it needs, then share it so your whole team can work from the same context.</description>
+      <content:encoded><![CDATA[<p>Today we’re launching Team Bots, Grok Bots that work and learn alongside your team. Give one access to the files, apps, and expertise it needs, then share it so everyone can work from the same context.</p>
+<p>At SpaceXSI, Team Bots brief account teams each morning, coordinate engineering projects, and answer data questions across the company. Here’s how they work, how we use them, and how to build one for your own workflow.</p>
+<h2 id="team-bots-bring-context-tools-and-memory-together">Team Bots bring context, tools, and memory together</h2>
+<p>You build a Team Bot around a role or workflow your team shares. Everyone gets access to the same Bot and its expertise, while still being able to work with it individually.</p>
+<p>Every Team Bot brings together four things that help it do its job:</p>
+<ul>
+<li><strong>Context</strong> gives it the relevant files, instructions, and skills, from brand guides to internal documentation.</li>
+<li><strong>Plugins</strong> let it work in applications such as Salesforce, Notion, and GitHub. They can be connected by each person or configured for the whole team.</li>
+<li><strong>Credentials</strong> let it securely access third-party APIs that do not have a plugin.</li>
+<li><strong>Memories</strong> help it retain what it learns and improve at its role over time.</li>
+</ul>
+<p>Although the Bot is shared, each person’s conversations with it remain private. The Bot keeps separate context and memories for each user while drawing on the skills shared across the team.</p>
+<p>Teams can also collaborate with a Team Bot in Slack. Each Team Bot has its own handle, so you can invite it to a channel where everyone can ask questions, contribute context, and see its responses.</p>
+<h2 id="team-bots-take-on-work-across-spacexsi">Team Bots take on work across SpaceXSI</h2>
+<p>At SpaceXSI, we’re using Team Bots in some of our most context-heavy workflows. Here are four examples from Sales and Customer Success, Product and Engineering, Marketing, and Data Analytics.</p>
+<h3 id="sales-and-customer-success">Sales and customer success</h3>
+<p>At SpaceXSI, every major sales account has a dedicated Team Bot. Each Bot is shared by the account executive, customer success manager, solutions architect, and sales leader.</p>
+<p>Every night, the Bot reviews company news, recent Gong calls, Notion docs, and relevant Slack threads. Each morning, it posts a briefing in the account’s Slack channel with what changed and what each person should do next, including drafts tailored to their role.</p>
+<p>Throughout the day, account teams use the Bot in Slack to assess strategy, check its thinking against account data, and plan next steps. The Bot remembers the decisions teams make and builds rich context over time. As people rotate on and off the account, it becomes the system of record and can quickly bring new team members up to speed.</p>
+<p>Harper, an insurance company serving small businesses, built a Team Bot to identify customers with lapsed policies and help them reinstate their coverage, reducing manual work for its team and recovering substantial savings for customers.</p>
+<h3 id="product-and-engineering">Product and engineering</h3>
+<p>Our Engineering Team Bot works from a project’s Slack channel and connects to Notion, Linear, Hex, Datadog, and Cursor. It follows product decisions, triages bug reports, creates tickets, and launches Cloud Agents to handle well-defined fixes.</p>
+<p>We taught the Bot our shipping process through skills. It knows how to handle PR reviews, when to ask the team for help, and what evidence a change needs before it is complete. It coordinates the work across tools and agents, then reports progress and blockers in Slack.</p>
+<p>We used this setup while building Team Bots. The Bot steered a Cursor Project that orchestrated hundreds of Cloud Agents, helping a five-person team ship more than 100 PRs a day and launch Team Bots in a few weeks.</p>
+<h3 id="marketing">Marketing</h3>
+<p>Large marketing teams spend considerable time keeping their brand, messaging, and voice consistent. We built Marketing Bot to make that work easier.</p>
+<p>We gave the Bot access to our brand guidelines, blog posts, and social copy. Whenever someone shares a draft for approval in Slack, it reviews the work against our voice and latest messaging. Regional teams can get feedback and keep moving in their own time zones without waiting for an approval cycle at HQ.</p>
+<p>For website and SEO changes, Marketing Bot carries the work from review to launch. Once a content update passes review, the Bot makes the change and posts a preview link in Slack for final sign-off. Anyone on the marketing team can ship website updates without filing a ticket or waiting on engineering, and every change goes through the same brand and SEO checks.</p>
+<h3 id="data-analytics">Data analytics</h3>
+<p>Our data analytics team receives dozens of requests each day for one-off analyses. It built Data Bot so anyone at SpaceXSI can get answers without waiting for an analyst or setting up warehouse access.</p>
+<p>Data Bot uses shared, read-only credentials to query approved tables in Databricks. It also connects to Datadog, Hex, and Statsig to investigate questions and present the results.</p>
+<p>The data analytics team had already spent two years building a library of skills for working with more than 45,000 tables. It gave that existing library to Data Bot, including instructions for finding the right data, analyzing feature usage for fraud, following SpaceXSI’s chart standards, and safely updating company-wide dashboards. Data Bot also remembers corrections to its queries, so what it learns from one person improves the answers it gives everyone.</p>
+<h2 id="get-started-with-team-bots">Get started with Team Bots</h2>
+<p>Team Bots is available today in public beta on Teams and Enterprise plans. Take your favorite Grok Bots and share them with your team. To get started, try one of our pre-built Team Bots for <a href="#customer-bot">sales</a>, <a href="#epd-teammate">product management</a>, <a href="#marketing-bot">marketing</a>, or <a href="#data-bot">data analytics</a>.</p>]]></content:encoded>
       <guid isPermaLink="true">https://x.ai/news/team-bots</guid>
       <category>News</category>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
     </item>
   </channel>
 </rss>
